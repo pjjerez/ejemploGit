@@ -1,0 +1,191 @@
+Varios
+
+Bucket de Supabase Storage
+Te recomiendo crear estos buckets desde ya:
+inmuebles
+avatars
+documentos
+
+
+Y guardar las imágenes así:
+inmuebles/123/foto_01.jpg
+inmuebles/123/foto_02.jpg
+inmuebles/123/foto_03.jpg
+
+
+Alcance MVP v1
+
+Con este esquema puedes implementar inmediatamente:
+
+✅ Registro de usuarios
+ ✅ Login con Supabase Auth
+ ✅ CRUD de inmuebles
+ ✅ Carga de imágenes
+ ✅ Favoritos
+ ✅ Contacto al anunciante
+ ✅ Filtros por ciudad, zona y barrio
+ ✅ Filtros por tipo de inmueble
+ ✅ Venta y arriendo
+ ✅ URLs amigables mediante slug
+ ✅ Control de estados (Borrador, Publicado, Vendido, Arrendado)
+ 
+ 
+ Mi opinión de Crack a Crack 😎:
+
+Este sería el esquema que yo documentaría como "Versión 1.0 Oficial". A partir de aquí ya no tocaría base de datos y me enfocaría 100% en construir 
+el frontend y el flujo de negocio. Lo peor que le puede pasar a un proyecto joven es pasarse semanas rediseñando 
+tablas mientras el producto sigue sin existir. 🚀🏠💪
+
+
+-- Crea el proyecto en NEXT, conectado a Supabase
+npx create-next-app@latest -e with-supabase login-with-supabase
+npx create-next-app@latest -e with-supabase portaljerfar
+
+-- corre un app en DEV
+npm run dev
+
+------
+npx create-next-app@latest -e with-supabase portalInmo
+pedro.jerez@digitalprof-it.com ==> Jerfar admon jerfar Plataforma ok
+ti.sonexa@gmail.com ==> Nextel
+edificioprado141@gmail.com ==> Jerfar Particular
+guillermojerez@gmail.com ==> jerfar administador empresa
+
+empresa_id uuid references empresas(id)
+
+46495241-e0b6-4c45-8129-d6997ff37267 pedro
+
+5e032c9c-2524-481d-9e01-bde8beea4603 juan lucas
+
+
+----
+Lee completamente el contexto del proyecto:
+
+- .ai/project\-context.md
+- .ai/architecture.md
+- .ai/business\-rules.md
+- .ai/coding\-standards.md
+- .ai/database\-schema.md
+- .cursorrules
+
+Comprende el modelo de negocio antes de generar código.
+
+Contexto adicional:
+PortalJerFar será una plataforma inmobiliaria multitenant.
+
+Arquitectura de negocio:
+1. Existe un portal principal:
+portaljerfar.com
+
+Este portal mostrará todos los inmuebles publicados de todas las empresas.
+1. Existirán subdominios por empresa:
+jerfar.portaljerfar.com empresaabc.portaljerfar.com inmobiliariacentro.portaljerfar.com
+Cada subdominio mostrará únicamente los inmuebles asociados a la empresa correspondiente.
+La base de datos ya está creada.
+No generar migraciones.
+No modificar el esquema.
+No crear tablas nuevas.
+
+Tareas:
+1. Analizar la arquitectura actual.
+2. Comprender el enfoque multitenant basado en empresa\_id.
+3. Proponer una estructura de carpetas definitiva para el proyecto.
+4. Definir los módulos funcionales del MVP.
+5. Definir los sprints de desarrollo recomendados.
+6. Identificar posibles riesgos técnicos.
+7. Proponer una estrategia para resolver multitenancy en Next.js utilizando subdominios.
+8. Proponer una estrategia de autorización para que un usuario sólo administre inmuebles de su empresa.
+
+No crear archivos.
+No modificar código.
+No implementar funcionalidades.
+
+Generar únicamente un documento técnico de análisis y esperar aprobación.
+
+
+¿Dónde está autenticación?
+→ lib/auth
+
+¿Dónde está tenant?
+→ lib/tenant
+
+¿Dónde están permisos?
+→ lib/auth/permissions
+
+¿Dónde está negocio?
+→ services
+
+¿Dónde están formularios?
+→ components/forms
+
+
+-----
+Arquitectura:       9.5 / 10
+Separación capas:   10 / 10
+Escalabilidad:      9 / 10
+Mantenibilidad:     9.5 / 10
+Deuda técnica:      Baja
+Riesgo actual:      Bajo
+
+------
+LOGIN
+│
+▼
+/auth/login
+│
+▼
+Supabase Auth
+│
+▼
+/panel
+│
+▼
+proxy.ts
+│
+▼
+tenant
+│
+▼
+getProfile
+│
+▼
+permissions
+│
+▼
+panel-shell
+│
+▼
+/panel/inmuebles
+│
+▼
+inmuebles/page.tsx
+│
+▼
+services/inmuebles.ts
+│
+▼
+Supabase
+│
+▼
+Listado
+│
+▼
+Nuevo inmueble
+│
+▼
+inmueble-form.tsx
+│
+▼
+actions.ts
+│
+▼
+validators
+│
+▼
+services/inmuebles.ts
+│
+▼
+Supabase INSERT
+│
+▼
+Borrador creado
